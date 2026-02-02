@@ -1,0 +1,199 @@
+/* ================= VARIABLES ================= */
+
+$dock-bg: rgba(40, 40, 40, 0.55);
+$dock-radius: 1.2rem;
+$blur: 18px;
+
+$icon-size: 3rem; // ~48px (macOS default)
+$icon-radius: 0.7rem;
+
+$ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+$ease-bounce: cubic-bezier(0.25, 1, 0.5, 1);
+
+$transition-time: 0.48s;
+
+/* ================= DOCK ================= */
+
+.dock {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: flex-end;
+    gap: 0.35rem;
+
+    padding: 0.6rem 0.9rem;
+    border-radius: $dock-radius;
+
+    background: $dock-bg;
+    backdrop-filter: blur($blur) saturate(180%);
+    -webkit-backdrop-filter: blur($blur) saturate(180%);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    z-index: 999;
+
+    /* Dock shine */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.14),
+            rgba(255, 255, 255, 0.04),
+            transparent
+        );
+
+        pointer-events: none;
+    }
+}
+
+/* ================= ICON BASE ================= */
+
+.icon {
+    width: $icon-size;
+    height: $icon-size;
+    padding: 0.45rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    aspect-ratio: 1 / 1;
+    border-radius: $icon-radius;
+
+    position: relative;
+    cursor: pointer;
+
+    transition:
+        transform $transition-time $ease-apple,
+        margin $transition-time $ease-apple,
+        box-shadow $transition-time $ease-apple;
+
+    will-change: transform;
+    transform: translateZ(0);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+    /* icon image / svg */
+    img,
+    svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* Active app dot */
+    &::before {
+        content: "";
+        position: absolute;
+        bottom: -0.35rem;
+        left: 50%;
+        transform: translateX(-50%);
+
+        width: 0.3rem;
+        height: 0.3rem;
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, 0.85);
+        opacity: 0;
+
+        transition: opacity 0.25s ease;
+    }
+
+    &.active::before {
+        opacity: 1;
+    }
+
+    /* Center hover */
+    &:hover {
+        transform: scale(1.45) translateY(-28%);
+        margin: 0 0.55rem;
+        z-index: 10;
+
+        box-shadow:
+            0 28px 55px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    /* Bounce on click */
+    &:active {
+        animation: dock-bounce 0.55s $ease-bounce;
+    }
+}
+
+/* ================= MAGNIFICATION CURVE ================= */
+
+.icon:hover + .icon,
+.icon:has(+ .icon:hover) {
+    transform: scale(1.3) translateY(-16%);
+    margin: 0 0.35rem;
+    z-index: 6;
+}
+
+.icon:hover + .icon + .icon,
+.icon:has(+ .icon + .icon:hover) {
+    transform: scale(1.2) translateY(-8%);
+    z-index: 4;
+}
+
+/* ================= BOUNCE ANIMATION ================= */
+
+@keyframes dock-bounce {
+    0%   { transform: scale(1) translateY(0); }
+    30%  { transform: scale(1.9) translateY(-35%); }
+    55%  { transform: scale(1.7) translateY(-20%); }
+    75%  { transform: scale(1.82) translateY(-28%); }
+    100% { transform: scale(1.85) translateY(-28%); }
+}
+
+/* ================= ICON THEMES ================= */
+
+.github {
+    background: #000;
+    color: #fff;
+}
+
+.cli {
+    background: linear-gradient(to bottom, #1e1e1e, #0f0f0f);
+    color: #e6e6e6;
+}
+
+.calender {
+    background: linear-gradient(to bottom, #69d2e7, #0496ff);
+    color: #fff;
+}
+
+.spotify {
+    background: linear-gradient(135deg, #1db954, #1ed760);
+    color: #000;
+}
+
+.link {
+    background: linear-gradient(to bottom, #0a84ff, #007aff);
+    color: #fff;
+}
+
+.mail {
+    background: linear-gradient(to bottom, #ff3b30, #ff6b6b);
+    color: #fff;
+}
+
+.note {
+    background: linear-gradient(135deg, #f6d365, #fda085);
+    color: #000;
+}
+
+.pdf {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+}
